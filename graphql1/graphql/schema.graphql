@@ -73,7 +73,7 @@ type Query {
         @can(ability: "view", find: "id")
     # resolverre példa:
     userOlders(olderThan: Int!): [User!]! @field(resolver: "App\\GraphQL\\Queries\\User@userOlder")
-    totalAges: Int! @field(resolver: "App\\GraphQL\\Queries\\User@totalAgesCount")
+    totalAges: Int! @field(resolver: "App\\GraphQL\\Queries\\QueryUser@totalAgesCount")
     registrationStats: [Event!]!
         @field(resolver: "App\\Models\\Event@registrationStats")
 }

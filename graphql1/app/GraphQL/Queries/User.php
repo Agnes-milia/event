@@ -14,13 +14,13 @@ final readonly class User
     public function userOlder($root, array $args)
     {
         # return ModelsUser::where('age', '>', $args['olderThan'])->get();
-        return ModelsUser::where('year_of_birth', '<', now()->year-$args['olderThan'])->get();
+        # return ModelsUser::where('year_of_birth', '<', now()->year-$args['olderThan'])->get();
+        return ModelsUser::whereRaw('year_of_birth < ?', [now()->year - $args['olderThan']])->get();
     }
 
     public function totalAgesCount(): int
     {
-        return (int) ModelsUser::query()
-            ->selectRaw(
+        return (int) ModelsUser::selectRaw(
                 'SUM(? - year_of_birth) as total',
                 [now()->year]
             )

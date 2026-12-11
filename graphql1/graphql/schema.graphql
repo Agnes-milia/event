@@ -52,7 +52,7 @@ type Query {
     userAdultsCount: Int! @aggregate(model: "User", column: "id", function: COUNT, scopes: ["adult"])
     # users: [User!]! @all
     users: [User!]! @paginate
-    user(id: ID! @eq): User @find  
+    # user(id: ID! @eq): User @find  
     # itt automatikusan megtalálja az azonosítót (@eq jelentése:
     # WHERE oszlop = érték), 
     # de ha eltérnél a névtől:
@@ -74,6 +74,8 @@ type Query {
     # resolverre példa:
     userOlders(olderThan: Int!): [User!]! @field(resolver: "App\\GraphQL\\Queries\\User@userOlder")
     totalAges: Int! @field(resolver: "App\\GraphQL\\Queries\\User@totalAgesCount")
+    registrationStats: [Event!]!
+        @field(resolver: "App\\Models\\Event@registrationStats")
 }
 
 type User {
@@ -94,6 +96,7 @@ type Event {
     early_bird_price: Int!
     price_multiplier: Float!
     early_bird_until: Date!
+    registrations_count: Int! 
 }
 
 type Registration {

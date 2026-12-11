@@ -21,7 +21,7 @@ class Registration extends Model
     public function priceCount(): int
     {
         $event = $this->event;
-        $normal =  now() > $event->early_bird_until?true:false;
+        $normal =  now() > $event->early_bird_until;
         $price = $this->event->early_bird_price;
         if ($normal) {
             $price *= $this->event->price_multiplier;
